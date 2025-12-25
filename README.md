@@ -8,34 +8,35 @@ The objective of this project is to analyze high-frequency lithium-ion battery t
 The solution combines battery physics-based analytics with data-driven machine learning, similar to how real Battery Management Systems (BMS) model battery health in production.
 
 Repository Structure
+```
 battery-assignment/
 │
 ├── assignment.ipynb        → End-to-end Jupyter Notebook
 ├── Emo_Energy_Bhavya.pdf   → Final technical report
 ├── README.md
 └── requirements.txt
-
+```
 Dataset Overview
 
 The dataset contains 687,212 time-ordered measurements collected from a lithium-ion battery across multiple charge–discharge cycles (approximately cycles 5 to 104).
 
 Each record contains:
-
-Column	Description
-Voltage (mV)	Instantaneous battery voltage
-Current (mA)	Electrical current (positive = charging, negative = discharging)
-Capacity (mAh)	Accumulated charge or discharge
-Cycles	Battery cycle number (target variable)
-Status	Logging system label (not used for modeling)
-
+```
+Column	                   Description
+Voltage (mV)	             Instantaneous battery voltage
+Current (mA)	             Electrical current (positive = charging, negative = discharging)
+Capacity (mAh)             Accumulated charge or discharge
+Cycles	                   Battery cycle number (target variable)
+Status	                   Logging system label (not used for modeling)
+```
 Operational mode is derived from current, since it is the most reliable physical indicator:
-
+```
 Charging → Current > +10 mA
 
 Discharging → Current < −10 mA
 
 Idle → Near-zero current
-
+```
 Since timestamps were not provided, each row is treated as one uniform time unit.
 
 Section 1 — Battery Analytics
@@ -90,7 +91,7 @@ These visualizations make degradation and operating regimes clearly visible.
 Feature Engineering
 
 Battery aging is highly nonlinear, so physics-based and statistical features were engineered:
-
+```
 Feature	Why it helps
 Power (V × I)	Instantaneous energy flow
 dV/dt, dI/dt	Electrical dynamics
@@ -98,7 +99,7 @@ Rolling mean & std	Noise smoothing and trend capture
 Session-level min/max/std	Aging signatures
 Mode flag	Operational context
 Interaction features	Capture nonlinear relationships
-
+```
 Physically impossible values were removed and all features were normalized for stability.
 
 Machine Learning Models
@@ -167,13 +168,15 @@ Tree-based ensemble models outperform linear and neural models due to nonlinear 
 How to Run
 
 Install dependencies:
-
+```
 pip install -r requirements.txt
-
+```
 
 Open the notebook:
-
+```
 assignment.ipynb
-
+```
 
 Run all cells to reproduce all plots, features, models, and results.
+
+Author - Bhavya
